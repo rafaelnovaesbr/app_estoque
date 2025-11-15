@@ -1,0 +1,278 @@
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --muted: #64748b;
+  --text: #0f172a;
+
+  --btn-dark: #111827;
+  --btn-light: #f1f5f9;
+  --btn-success: #059669;
+  --btn-danger: #dc2626;
+  --btn-warning: #f59e0b;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --surface: #0f172a;
+  --border: #1f2937;
+  --muted: #94a3b8;
+  --text: #e2e8f0;
+
+  --btn-dark: #111827;
+  --btn-light: #1f2937;
+  --btn-success: #10b981;
+  --btn-danger: #ef4444;
+  --btn-warning: #f59e0b;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; color: var(--text); background: var(--bg); font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Noto Sans', Arial, sans-serif; }
+
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);   /* antes: #fff */
+  color: var(--text);
+  outline: none;
+}
+
+.btn {
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  padding: 0 12px;
+}
+.btn-dark { background: var(--btn-dark); color: #fff; border-color: var(--btn-dark); }
+.btn-light { background: var(--btn-light); color: var(--text); }
+.btn-success { background: var(--btn-success); color: #fff; border-color: var(--btn-success); }
+.btn-danger { background: var(--btn-danger); color: #fff; border-color: var(--btn-danger); }
+.btn-warning { background: var(--btn-warning); color: #111827; border-color: var(--btn-warning); }
+
+.sidebtn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+}
+.sidebtn.active {
+  outline: 2px solid #3b82f6;
+  outline-offset: 0;
+}
+
+.pill { background: var(--surface); } /* antes: #fff */
+
+table th, table td { font-size: 14px; }
+.hidden { display: none; }
+
+/* ===== Sidebar nova (compatível com o resto do sistema) ===== */
+.sidebar {
+  position: sticky;
+  top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.nav-item,
+.sidebtn { /* compat com estilos antigos se ainda existirem */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+.nav-item:hover,
+.sidebtn:hover {
+  background: color-mix(in srgb, var(--surface) 92%, #000 0%);
+}
+
+.nav-item.active,
+.sidebtn.active {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px #3b82f6 inset;
+}
+
+.nav-icon { width: 20px; display: inline-flex; justify-content: center; }
+.nav-label { flex: 1; }
+
+/* ===== Padronizações de alinhamento ===== */
+.input,
+.btn,
+select.input {
+  height: 36px;           /* mesma altura em tudo */
+  line-height: 36px;
+}
+
+.btn {
+  display: inline-flex;   /* evita botão “torto” */
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* tabelas mais uniformes */
+table th, table td {
+  padding: 8px 10px;
+  vertical-align: middle;
+}
+
+/* chips/botões não “saltarem” quando em colunas estreitas */
+button.btn { white-space: nowrap; }
+
+/* ===== Dimensões base e container ===== */
+:root{
+  --container: 1100px;       /* largura máxima do conteúdo */
+  --header-y: 8px;           /* padding vertical do header */
+  --header-x: 12px;          /* padding horizontal do header */
+}
+
+.container{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 12px var(--header-x);
+}
+
+/* ===== Header compacto ===== */
+.app-header{
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.app-header .inner{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--header-y) var(--header-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;                 /* espaço entre marca e ações */
+}
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 22px;           /* um pouco menor que antes */
+  letter-spacing: -0.2px;
+  color: #1e3a8a;
+}
+.brand .icon{ transform: translateY(1px); }
+.actions{ display: flex; align-items: center; gap: 8px; }
+.user-pill{
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.user-pill .role{ color: var(--muted); font-size: 12px; }
+
+/* ===== Grid principal (sidebar + conteúdo) ===== */
+.layout{
+  display: grid;
+  grid-template-columns: 220px 1fr;  /* levemente menor que 240px */
+  gap: 14px;
+}
+
+/* ===== Ajustes responsivos ===== */
+@media (max-width: 960px){
+  .brand{ font-size: 20px; }
+}
+@media (max-width: 640px){
+  .app-header .inner{ flex-wrap: wrap; row-gap: 6px; }
+  .brand{ font-size: 18px; }
+  .layout{ grid-template-columns: 1fr; }
+  .sidebar{ position: static; } /* evita “grudar” em telas pequenas */
+}
+
+/* ===== Padronizações de altura/alinhamento (se ainda não estiverem) ===== */
+.input, .btn, select.input{ height: 36px; line-height: 36px; }
+.btn{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+table th, table td{ vertical-align: middle; padding: 8px 10px; }
+
+/* ===== Toolbar/grades padronizadas ===== */
+.toolbar{
+  display: grid;
+  grid-template-columns: 1fr 180px 180px auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+.grid-6{
+  display: grid;
+  grid-template-columns: repeat(6, minmax(120px, 1fr));
+  gap: 8px;
+}
+@media (max-width: 960px){
+  .toolbar{ grid-template-columns: 1fr 1fr 1fr auto; }
+  .grid-6{ grid-template-columns: 1fr 1fr; }
+}
+
+/* ===== Chips de status ===== */
+.tag{
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.tag.ok{
+  border-color: #22c55e33;
+  box-shadow: 0 0 0 2px #22c55e1f inset;
+}
+.tag.low{
+  border-color: #ef444433;
+  box-shadow: 0 0 0 2px #ef44441f inset;
+}
+
+/* ==========================================
+   Botões das categorias (chips)
+   ========================================== */
+
+/* Botão selecionado */
+.btn-dark.pill {
+  background: #1d4ed8 !important; /* azul escuro */
+  color: #fff !important;
+  box-shadow: 0 0 0 1px #1d4ed8 inset;
+}
+
+/* Botão não selecionado */
+.btn-light.pill {
+  background: #f3f4f6 !important;
+  color: #111 !important;
+  box-shadow: 0 0 0 1px #d1d5db inset;
+}
+
+/* Ajuste geral para os chips */
+.pill {
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
